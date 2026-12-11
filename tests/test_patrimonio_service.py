@@ -67,6 +67,31 @@ def test_procesar_codigo_retorna_duplicado_si_ya_fue_escaneado():
     assert resultado["razon"] == "duplicado"
 
 
+def test_procesar_codigo_acepta_mismo_nro_serie_con_otros_codigos():
+    service = PatrimonioService()
+    producto_escaneado = _crear_producto(
+        nro_inventario="INV-ANTERIOR",
+        nro_nuevo="NUEVO-ANTERIOR",
+        nro_serie="SERIE-COMUN",
+    )
+    producto_actual = _crear_producto(
+        nro_inventario="INV-ACTUAL",
+        nro_nuevo="NUEVO-ACTUAL",
+        nro_serie="SERIE-COMUN",
+    )
+    service.inventario_general = [producto_actual]
+    service.escaneados_sesion = [producto_escaneado]
+
+    resultado = service.procesar_codigo("NUEVO-ACTUAL")
+
+    assert resultado["encontrado"] is True
+    assert resultado["razon"] == "ok"
+    assert service.escaneados_sesion == [
+        producto_escaneado,
+        producto_actual,
+    ]
+
+
 def test_crear_y_registrar_producto_agrega_a_sesion():
     service = PatrimonioService()
     service.sector_actual = "Contabilidad"

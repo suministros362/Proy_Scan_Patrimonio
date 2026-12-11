@@ -138,7 +138,7 @@ class PatrimonioService:
         return None
 
     def es_duplicado_en_sesion(self, producto: Producto) -> bool:
-        """Comprueba si coincide algún identificador no vacío de la sesión.
+        """Comprueba si coincide inventario o número nuevo en la sesión.
 
         Args:
             producto: Producto que se desea comparar con los ya registrados.
@@ -150,16 +150,14 @@ class PatrimonioService:
             None.
         """
         for p in self.escaneados_sesion:
-            # Comprueba si coinciden los identificadores (ignorando campos
-            # vacíos)
+            # Ignora campos vacíos para no tratar dos valores vacíos como
+            # identificadores duplicados.
             if p.nro_nuevo and p.nro_nuevo == producto.nro_nuevo:
                 return True
             if (
                 p.nro_inventario
                 and p.nro_inventario == producto.nro_inventario
             ):
-                return True
-            if p.nro_serie and p.nro_serie == producto.nro_serie:
                 return True
         return False
 
@@ -198,24 +196,6 @@ class PatrimonioService:
         self.registrar_escaneo(prod)
         logger.info("Escaneo registrado correctamente en la sesión.")
         return {"encontrado": True, "razon": "ok", "producto": prod}
-
-    def procsar_codigo(self, codigo_escaneado: str):
-        """Delega en `procesar_codigo` para mantener compatibilidad anterior.
-
-        Args:
-            codigo_escaneado: Código que se procesará.
-
-        Returns:
-            El mismo resultado que `procesar_codigo`.
-
-        Raises:
-            None.
-        """
-        logger.warning(
-            "Se usó un alias de compatibilidad con typo en el "
-            "método del servicio."
-        )
-        return self.procesar_codigo(codigo_escaneado)
 
     def registrar_escaneo(self, producto: Producto):
         """Añade un producto a la sesión y actualiza su sector y contador.

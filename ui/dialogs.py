@@ -116,7 +116,11 @@ class AgregarProductoDialog(tb.Toplevel):
 
         tb.Label(
             header_frame,
-            text="Producto no encontrado",
+            text=(
+                "Producto no encontrado"
+                if self.codigo_escaneado
+                else "Ingreso manual de producto"
+            ),
             font=("Helvetica", 11, "bold"),
             bootstyle="warning"
         ).pack(anchor="w")

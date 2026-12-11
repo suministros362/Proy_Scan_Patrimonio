@@ -118,6 +118,13 @@ class MainWindow(tb.Window):
             bootstyle="primary")
         btn_scan.pack(side="left", padx=5)
 
+        btn_ingreso_manual = tb.Button(
+            frame_scan,
+            text="Ingreso Manual",
+            command=self.on_ingreso_manual,
+            bootstyle="success-outline")
+        btn_ingreso_manual.pack(side="left", padx=5)
+
         # Botón para definir el sector actual
         btn_sector = tb.Button(
             frame_scan,
@@ -556,6 +563,15 @@ class MainWindow(tb.Window):
                 # tabla principal
                 if dialogo.producto_creado:
                     self.refrescar_tabla(ir_al_ultimo=True)
+        self.entry_codigo.focus()
+
+    def on_ingreso_manual(self):
+        """Abre directamente el formulario para ingresar un producto manual."""
+        dialogo = AgregarProductoDialog(self, "", self.controller)
+        self.wait_window(dialogo)
+
+        if dialogo.producto_creado:
+            self.refrescar_tabla(ir_al_ultimo=True)
         self.entry_codigo.focus()
 
     def es_modo_oscuro(self) -> bool:
